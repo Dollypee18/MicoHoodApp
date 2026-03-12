@@ -1,50 +1,176 @@
-# Welcome to your Expo app 👋
+# MicoHood - Neighborhood Social Networking App
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A comprehensive React Native mobile application for neighborhood communities, featuring social feeds, events management, marketplace, messaging, and admin tools.
 
-## Get started
+## 🚀 Features
 
-1. Install dependencies
+### User Features
+- **Authentication & Onboarding** - Complete signup/login flow with KYC verification
+- **Neighborhood Discovery** - Search and join local neighborhoods
+- **Community Feeds** - Discussions, alerts, and announcements
+- **Marketplace** - Buy/sell items within your neighborhood
+- **Events Management** - Create and discover local events
+- **Real-time Messaging** - Direct messaging between neighbors
+- **Explore** - Browse local services and recommendations
+- **Profile Management** - Customizable user profiles and settings
+- **Notifications** - Stay updated with community activities
 
-   ```bash
-   npm install
-   ```
+### Admin Features
+- **Member Management** - View all members, assign moderators
+- **Content Moderation** - Approve/reject pending posts
+- **User Actions** - Mute, remove, or promote users
 
-2. Start the app
+## 📱 Tech Stack
 
-   ```bash
-   npx expo start
-   ```
+- **Framework:** React Native with Expo
+- **Language:** TypeScript
+- **Navigation:** Custom navigation system (OnboardingFlow.tsx)
+- **UI:** Custom components with emoji icons
+- **Styling:** StyleSheet with centralized theme
 
-In the output, you'll find options to open the app in a
+## 🏗️ Project Structure
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
+```
+MicoHoodApp/
+├── src/
+│   ├── screens/              # All screen components (48 screens)
+│   │   ├── OnboardingFlow.tsx     # Main navigation controller
+│   │   ├── Authentication/        # Login, Signup, Password screens
+│   │   ├── KYC/                   # Verification screens
+│   │   ├── Neighborhood/          # Community screens
+│   │   ├── Messaging/             # Chat screens
+│   │   ├── Admin/                 # Moderator tools
+│   │   └── Settings/              # User settings
+│   ├── constants/
+│   │   └── theme.ts          # Colors and sizing constants
+│   ├── components/           # Reusable components
+│   └── assets/               # Images and icons
+├── app/                      # Expo Router files
+└── package.json
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 🎨 Design System
 
-## Learn more
+### Theme Constants
+```typescript
+COLORS: {
+  primary: '#007AFF',
+  secondary: '#5856D6',
+  background: '#FFFFFF',
+  text: '#000000',
+  textSecondary: '#8E8E93',
+  border: '#E5E5EA',
+  gray: '#C7C7CC',
+  lightGray: '#F2F2F7'
+}
 
-To learn more about developing your project with Expo, look at the following resources:
+SIZES: {
+  h1: 32, h2: 24, h3: 20,
+  body: 16, small: 14,
+  padding: 20, margin: 16, radius: 12
+}
+```
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+## 📦 Installation
 
-## Join the community
+```bash
+# Clone repository
+git clone https://github.com/Dollypee18/MicoHoodApp.git
+cd MicoHoodApp
 
-Join our community of developers creating universal apps.
+# Install dependencies
+npm install
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+# Start development server
+npx expo start
+```
+
+## 🧪 Testing the App
+
+### Option 1: Expo Go (Quick Testing)
+1. Install **Expo Go** app on your phone
+2. Run `npx expo start`
+3. Scan QR code with Expo Go
+
+### Option 2: iOS Simulator / Android Emulator
+```bash
+# iOS (requires Mac)
+npx expo start --ios
+
+# Android
+npx expo start --android
+```
+
+### Option 3: Build for Testing
+```bash
+# Install EAS CLI
+npm install -g eas-cli
+
+# Configure build
+eas build:configure
+
+# Create preview build
+eas build --platform android --profile preview
+```
+
+## 🗺️ Navigation Flow
+
+```
+Splash → Onboarding → Signup/Login → KYC → Neighborhood Selection → Main App
+
+Main App Sections:
+├── Neighborhood (Home)
+│   ├── About
+│   ├── Discussions
+│   ├── Alerts
+│   └── Listings
+├── Explore
+├── Events
+├── Messages
+├── Notifications
+└── Settings
+    ├── Profile
+    ├── Change Password
+    └── Privacy
+```
+
+## 📄 All Screens (48 Total)
+
+**Authentication (9)** • **KYC (6)** • **Neighborhood (11)** • **Content (4)** • **Messaging (2)** • **Explore/Events (2)** • **Admin (3)** • **Settings (4)** • **Errors (3)** • **Main (4)**
+
+See [NAVIGATION_GUIDE.md](NAVIGATION_GUIDE.md) for detailed flow.
+
+## 🎯 Current Status
+
+✅ **Completed:**
+- All 48 UI screens
+- Complete navigation system
+- Authentication & KYC flow
+- Community features (discussions, alerts, listings)
+- Messaging system
+- Events management
+- Admin panel
+- Settings & profile management
+
+🚧 **In Progress:**
+- Backend API integration
+- Real-time data synchronization
+- Push notifications
+- Image upload functionality
+
+## 📚 Documentation
+
+- **[Navigation Guide](NAVIGATION_GUIDE.md)** - Complete navigation flow
+- **[Project Documentation](PROJECT_DOCUMENTATION.md)** - Technical details
+
+## 🤝 Contributing
+
+This is a private project. For collaboration inquiries, please contact the repository owner.
+
+## 📝 License
+
+Proprietary - All rights reserved
+
+---
+
+**Note:** This is a UI prototype. Backend integration is in development.
